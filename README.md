@@ -12,6 +12,14 @@ Built with **pure HTML, CSS, vanilla JavaScript, and JSON** — zero frameworks,
 - **Downloadable Corporate ID Badge (PNG)**: Realistic CR80 PVC-style employee access card with custom **Upload Photo** support (100% client-side), holographic `VERIFIED` seal, RFID chip, employee ID, motto, and barcode.
 - **Make It Official**: Auto-personalized **Email Signature**, **LinkedIn Announcement** parody post, and **AI Employee Portrait Prompt** (ready to paste into ChatGPT, Gemini, Midjourney, or Claude), plus a **Sample Prompt-Generated Posters** gallery with lightbox zoom.
 
+## Sample Outputs
+
+### Generated Corporate ID Badge
+![Generated Corporate ID Badge](prompt-generated/company-badge-karthikeyan-t.png)
+
+### Sample AI Prompt-Generated Employee Portrait
+![QuantumBuzzword AI Strategy Portrait](prompt-generated/QuantumBuzzword%20AI%20Strategy%20Portrait.png)
+
 ## Project Structure
 
 ```text
