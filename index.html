@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funny Job Title Generator</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-banner">
+        <img
+          src="images/hero-banner.jpg"
+          alt="Modern tech startup office desk"
+          class="hero-bg"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-top">
+            <div class="badge">2026 Edition &bull; JSON-Powered</div>
+            <h1 id="app-title">Funny Job Title Generator</h1>
+            <p id="app-subtitle" class="subtitle">Loading modern workplace absurdity...</p>
+          </div>
+
+          <div class="hero-overlay" id="hero-overlay" aria-live="polite">
+            <div class="hero-overlay-top">
+              <span class="hero-overlay-pill" id="hero-overlay-company">QuantumBuzzword Co.</span>
+              <span class="hero-overlay-name" id="hero-overlay-name">Alex Rivera</span>
+            </div>
+            <div class="hero-overlay-title" id="hero-overlay-title">—</div>
+            <div class="hero-overlay-meta" id="hero-overlay-meta">Department &bull; Motto</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div id="error-banner" class="error-banner" hidden></div>
+
+      <section class="card generator-card" aria-live="polite">
+        <div class="personalize-bar">
+          <label for="user-name-input" class="personalize-label">Personalize</label>
+          <input
+            type="text"
+            id="user-name-input"
+            class="name-input"
+            maxlength="40"
+            placeholder="Enter your name (optional, e.g. Alex)"
+            autocomplete="off"
+            data-lpignore="true"
+          >
+        </div>
+
+        <div class="card-meta">
+          <span class="dept-pill" id="dept-badge">Department</span>
+          <span class="hint">Press <kbd>Space</kbd> to roll</span>
+        </div>
+
+        <div class="title-display" id="title-display">
+          <span class="slot" data-slot="level" id="slot-level">—</span>
+          <span class="slot" data-slot="domain" id="slot-domain">—</span>
+          <span class="slot" data-slot="role" id="slot-role">—</span>
+        </div>
+
+        <div class="lock-controls" aria-label="Lock title parts">
+          <button type="button" class="lock-btn" data-lock="level" aria-pressed="false">
+            <span class="lock-icon" aria-hidden="true">🔓</span> Lock Level
+          </button>
+          <button type="button" class="lock-btn" data-lock="domain" aria-pressed="false">
+            <span class="lock-icon" aria-hidden="true">🔓</span> Lock Domain
+          </button>
+          <button type="button" class="lock-btn" data-lock="role" aria-pressed="false">
+            <span class="lock-icon" aria-hidden="true">🔓</span> Lock Role
+          </button>
+        </div>
+
+        <p class="tagline" id="job-tagline"></p>
+
+        <div class="details-grid">
+          <div class="detail-box">
+            <span class="detail-label">Featured Perk</span>
+            <span class="detail-value" id="job-perk">—</span>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">Compensation</span>
+            <span class="detail-value" id="job-salary">—</span>
+          </div>
+        </div>
+
+        <div class="responsibilities-box">
+          <div class="responsibilities-header">
+            <span class="detail-label">Daily Responsibilities</span>
+            <button type="button" id="shuffle-resp-btn" class="text-btn">Shuffle bullets</button>
+          </div>
+          <ul id="job-responsibilities" class="responsibilities-list"></ul>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="generate-btn" class="btn btn-primary">
+            Generate Title
+          </button>
+          <button type="button" id="copy-btn" class="btn btn-secondary">
+            Copy Title
+          </button>
+          <a id="share-btn" class="btn btn-ghost" href="#" target="_blank" rel="noopener noreferrer">
+            Share on X
+          </a>
+        </div>
+      </section>
+
+      <section class="official-section">
+        <div class="section-header">
+          <h2>Make It Official</h2>
+          <span class="section-note">Auto-personalized with your name &amp; generated title</span>
+        </div>
+
+        <div class="official-grid">
+          <div class="official-col">
+            <div class="card badge-card">
+              <div class="subcard-header">
+                <h3>Company ID Badge</h3>
+                <div class="inline-actions">
+                  <input type="file" id="badge-photo-input" accept="image/*" hidden>
+                  <button type="button" id="upload-photo-btn" class="btn btn-secondary btn-sm">
+                    Upload Photo
+                  </button>
+                  <button type="button" id="remove-photo-btn" class="btn btn-ghost btn-sm" hidden>
+                    Remove
+                  </button>
+                  <button type="button" id="download-badge-btn" class="btn btn-primary btn-sm">
+                    Download PNG
+                  </button>
+                </div>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="badge-canvas" width="900" height="540" aria-label="Generated company ID badge preview"></canvas>
+              </div>
+            </div>
+
+            <div class="card comms-card">
+              <div class="comms-block">
+                <div class="subcard-header">
+                  <h3>Email Signature</h3>
+                  <button type="button" id="copy-sig-btn" class="btn btn-secondary btn-sm">
+                    Copy Signature
+                  </button>
+                </div>
+                <pre id="email-signature" class="preview-box"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="official-col">
+            <div class="card comms-card">
+              <div class="comms-block">
+                <div class="subcard-header">
+                  <h3>AI Employee Portrait Prompt</h3>
+                  <div class="inline-actions">
+                    <button type="button" id="shuffle-image-prompt-btn" class="btn btn-ghost btn-sm">
+                      Shuffle
+                    </button>
+                    <button type="button" id="copy-image-prompt-btn" class="btn btn-primary btn-sm">
+                      Copy Prompt
+                    </button>
+                  </div>
+                </div>
+                <p class="helper-note">Paste into ChatGPT, Gemini, Midjourney, or Claude to generate a corporate poster.</p>
+                <pre id="image-prompt" class="preview-box linkedin-box"></pre>
+              </div>
+
+              <div class="comms-block">
+                <div class="subcard-header">
+                  <h3>LinkedIn Announcement</h3>
+                  <div class="inline-actions">
+                    <button type="button" id="shuffle-linkedin-btn" class="btn btn-ghost btn-sm">
+                      Shuffle
+                    </button>
+                    <button type="button" id="copy-linkedin-btn" class="btn btn-secondary btn-sm">
+                      Copy Post
+                    </button>
+                  </div>
+                </div>
+                <pre id="linkedin-post" class="preview-box linkedin-box"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="posters-section" id="posters-section" hidden>
+        <div class="section-header">
+          <h2>Sample Prompt-Generated Posters</h2>
+          <span class="section-note">Real examples created with the AI Employee Portrait Prompt &mdash; click to enlarge</span>
+        </div>
+        <div id="posters-grid" class="posters-grid"></div>
+      </section>
+
+      <section class="history-section" id="history-section" hidden>
+        <div class="section-header">
+          <h2>Recent Rolls</h2>
+          <button type="button" id="clear-history-btn" class="text-btn">Clear</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+
+      <section class="wordbank-section">
+        <div class="section-header">
+          <h2>Word Bank</h2>
+          <span class="section-note">Loaded from <code>data/titles.json</code> &mdash; click any chip to swap it in</span>
+        </div>
+
+        <div class="wordbank-grid">
+          <div class="bank-column">
+            <h3>Levels <span class="count" id="count-levels"></span></h3>
+            <div class="chips" id="list-levels"></div>
+          </div>
+          <div class="bank-column">
+            <h3>Modern Domains <span class="count" id="count-domains"></span></h3>
+            <div class="chips" id="list-domains"></div>
+          </div>
+          <div class="bank-column">
+            <h3>Funny Roles <span class="count" id="count-roles"></span></h3>
+            <div class="chips" id="list-roles"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built with pure HTML, CSS, vanilla JS &amp; JSON &mdash; zero jQuery.</p>
+    </footer>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged sample poster">
+    <div class="lightbox-inner">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
